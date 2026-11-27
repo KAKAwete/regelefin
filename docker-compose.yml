@@ -1,0 +1,15 @@
+# Regelefin — unofficial fan project / projet de fan non officiel
+services:
+  regelefin:
+    image: python:3.12-slim
+    container_name: regelefin
+    restart: unless-stopped
+    command: python -u /app/regelefin.py
+    environment:
+      - CHAINE=https://www.youtube.com/@Regelegorila/videos
+      - TZ=Europe/Brussels
+    volumes:
+      - ./server:/app:ro
+      - ./data:/data
+    ports:
+      - "8097:8097"
